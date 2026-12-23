@@ -7,6 +7,9 @@ import grafanaConfig from './.config/webpack/webpack.config';
 const config = async (env): Promise<Configuration> => {
   const baseConfig = await grafanaConfig(env);
   const customConfig = {
+    // Modules Grafana (>=13) shares with plugins at runtime, which the scaffolded base config does not list.
+    // Bundling our own copy would give a second i18next state and a React runtime that can drift from the host.
+    externals: ['i18next', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'react-dom/client'],
     module: {
       rules: [
         {
