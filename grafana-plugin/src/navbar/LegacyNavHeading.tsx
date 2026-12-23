@@ -1,9 +1,9 @@
 interface LegacyNavHeadingProps {
-  children: JSX.Element;
+  children: React.JSX.Element;
   show?: boolean;
 }
 
-export const LegacyNavHeading = function (props: LegacyNavHeadingProps): JSX.Element {
+export const LegacyNavHeading = function (props: LegacyNavHeadingProps): React.JSX.Element {
   const { show = false, children } = props;
   return show ? children : null;
 };

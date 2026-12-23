@@ -71,7 +71,7 @@ export const EscalationChainSteps = observer((props: EscalationChainStepsProps) 
   const { bgColor: successBgColor, textColor: successTextColor } = getLabelBackgroundTextColorObject('green', theme);
 
   return (
-    <SortableList useDragHandle axis="y" lockAxis="y" onSortEnd={handleSortEnd}>
+    <SortableList itemCount={escalationPolicyIds?.length ?? 0} onSortEnd={handleSortEnd}>
       {addonBefore}
       {escalationPolicyIds ? (
         escalationPolicyIds.map((escalationPolicyId, index) => {

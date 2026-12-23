@@ -118,10 +118,20 @@ export const PhoneConnector = observer((props: PhoneConnectorProps) => {
                 <Stack gap={StackSize.xs}>
                   <Input disabled={true} value={storeUser.verified_phone_number} />
                   {isCurrentUser ? (
-                    <Button variant="secondary" icon="edit" onClick={handleClickConfirmPhoneButton} />
+                    <Button
+                      variant="secondary"
+                      icon="edit"
+                      aria-label="Edit phone number"
+                      onClick={handleClickConfirmPhoneButton}
+                    />
                   ) : (
                     <WithConfirm title="Are you sure you want to edit other's phone number?" confirmText="Proceed">
-                      <Button variant="secondary" icon="edit" onClick={handleClickConfirmPhoneButton} />
+                      <Button
+                        variant="secondary"
+                        icon="edit"
+                        aria-label="Edit phone number"
+                        onClick={handleClickConfirmPhoneButton}
+                      />
                     </WithConfirm>
                   )}
                 </Stack>

@@ -12,7 +12,7 @@ interface TagProps {
   text?: string;
   children?: any;
   onClick?: (ev) => void;
-  forwardedRef?: React.MutableRefObject<HTMLSpanElement>;
+  forwardedRef?: React.RefObject<HTMLSpanElement>;
   size?: 'small' | 'medium';
 }
 

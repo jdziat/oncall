@@ -109,7 +109,7 @@ export const PersonalNotificationSettings = observer((props: PersonalNotificatio
   };
 
   // Mobile app related NotificationPolicy props
-  const isMobileAppConnected = user.messaging_backends['MOBILE_APP']?.connected;
+  const isMobileAppConnected = Boolean(user.messaging_backends['MOBILE_APP']?.connected);
   const showCloudConnectionWarning =
     store.hasFeature(AppFeature.CloudConnection) && !store.cloudStore.cloudConnectionStatus.cloud_connection_status;
 
@@ -117,12 +117,10 @@ export const PersonalNotificationSettings = observer((props: PersonalNotificatio
     <div className={styles.root}>
       {title}
       <SortableList
-        helperClass={styles.sortableHelper}
+        draggingClassName={styles.sortableHelper}
         className={styles.steps}
-        axis="y"
-        lockAxis="y"
+        itemCount={notificationPolicies.length}
         onSortEnd={getNotificationPolicySortEndHandler(offset)}
-        useDragHandle
       >
         {notificationPolicies.map((notificationPolicy: NotificationPolicyType, index: number) => (
           <NotificationPolicy

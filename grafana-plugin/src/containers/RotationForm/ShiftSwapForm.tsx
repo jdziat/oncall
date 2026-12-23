@@ -6,8 +6,9 @@ import dayjs from 'dayjs';
 import { UserActions } from 'helpers/authorization/authorization';
 import { GRAFANA_HEADER_HEIGHT, StackSize } from 'helpers/consts';
 import { useDebouncedCallback, useResize } from 'helpers/hooks';
-import Draggable, { DraggableData, DraggableEvent } from 'react-draggable';
+import { DraggableData, DraggableEvent } from 'react-draggable';
 
+import { DraggableModalContent } from 'components/Modal/DraggableModalContent';
 import { Modal } from 'components/Modal/Modal';
 import { Tag } from 'components/Tag/Tag';
 import { Text } from 'components/Text/Text';
@@ -147,17 +148,20 @@ export const ShiftSwapForm = (props: ShiftSwapFormProps) => {
       width="430px"
       onDismiss={handleHide}
       contentElement={(props, children) => (
-        <Draggable
-          handle=".drag-handler"
-          defaultClassName="draggable"
-          positionOffset={{ x: 0, y: offsetTop }}
-          position={draggablePosition}
-          bounds={{ ...bounds } || 'body'}
-          onStart={onDraggableInit}
-          onStop={(_e, data) => setDraggablePosition({ x: data.x, y: data.y })}
+        <DraggableModalContent
+          contentProps={props}
+          draggableProps={{
+            handle: '.drag-handler',
+            defaultClassName: 'draggable',
+            positionOffset: { x: 0, y: offsetTop },
+            position: draggablePosition,
+            bounds: { ...bounds },
+            onStart: onDraggableInit,
+            onStop: (_e, data) => setDraggablePosition({ x: data.x, y: data.y }),
+          }}
         >
-          <div {...props}>{children}</div>
-        </Draggable>
+          {children}
+        </DraggableModalContent>
       )}
     >
       <div className={styles.root}>

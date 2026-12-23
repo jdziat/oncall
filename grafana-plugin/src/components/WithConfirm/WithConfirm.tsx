@@ -3,7 +3,7 @@ import React, { ReactElement, useCallback, useState } from 'react';
 import { ConfirmModal, ConfirmModalProps } from '@grafana/ui';
 
 type WithConfirmProps = Partial<ConfirmModalProps> & {
-  children: ReactElement;
+  children: ReactElement<any>;
   disabled?: boolean;
   skip?: boolean;
 };

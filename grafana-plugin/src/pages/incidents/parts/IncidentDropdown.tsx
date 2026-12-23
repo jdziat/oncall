@@ -39,7 +39,7 @@ function IncidentStatusTag({
   openMenu: React.MouseEventHandler<HTMLElement>;
 }) {
   const styles = useStyles2(getIncidentDropdownStyles);
-  const forwardedRef = useRef<HTMLSpanElement>();
+  const forwardedRef = useRef<HTMLSpanElement>(null);
 
   return (
     <Tag

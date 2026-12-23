@@ -174,6 +174,7 @@ export const IntegrationLabelsForm = observer((props: IntegrationLabelsFormProps
                 <Button
                   variant="secondary"
                   icon="edit"
+                  aria-label="Edit labels template"
                   onClick={() => {
                     setShowTemplateEditor(true);
                   }}
@@ -345,6 +346,7 @@ const CustomLabels = (props: CustomLabelsProps) => {
                   <Button
                     variant="secondary"
                     icon="edit"
+                    aria-label="Edit label value template"
                     onClick={() => {
                       onShowTemplateEditor(index);
                     }}

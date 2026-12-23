@@ -7,7 +7,7 @@ import { observer } from 'mobx-react';
 
 interface WithPermissionControlTooltipProps {
   userAction: UserAction;
-  children: ReactElement;
+  children: ReactElement<any>;
   className?: string;
 }
 

@@ -33,7 +33,7 @@ export const VerticalTabsBar = (props: VerticalTabsBarProps) => {
     <div className={styles.root}>
       {React.Children.toArray(children)
         .filter(Boolean)
-        .map((child: React.ReactElement, idx) => (
+        .map((child: React.ReactElement<any>, idx) => (
           <div
             key={idx}
             onClick={getClickHandler(child.props.id)}

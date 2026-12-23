@@ -50,6 +50,7 @@ export const TelegramConnector = observer((props: TelegramConnectorProps) => {
                 onClick={handleUnlinkTelegramAccount}
                 variant="destructive"
                 icon="times"
+                aria-label="Disconnect Telegram account"
                 disabled={!isCurrentUser}
               />
             </WithConfirm>

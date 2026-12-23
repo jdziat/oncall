@@ -56,6 +56,7 @@ export const SlackConnector = observer((props: SlackConnectorProps) => {
                 <Button
                   variant="destructive"
                   icon="times"
+                  aria-label="Disconnect Slack account"
                   onClick={handleUnlinkSlackAccount}
                   disabled={!isCurrentUser}
                 />
