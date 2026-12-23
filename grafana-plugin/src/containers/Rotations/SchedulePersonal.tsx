@@ -1,4 +1,4 @@
-import React, { FC, useEffect } from 'react';
+import React, { FC, RefObject, useEffect } from 'react';
 
 import { css, cx } from '@emotion/css';
 import { GrafanaTheme2 } from '@grafana/data';
@@ -8,9 +8,10 @@ import { PLUGIN_ROOT, StackSize } from 'helpers/consts';
 import { useIsLoading } from 'helpers/hooks';
 import { observer } from 'mobx-react';
 import { useNavigate } from 'react-router-dom-v5-compat';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { TransitionGroup } from 'react-transition-group';
 
 import { Avatar } from 'components/Avatar/Avatar';
+import { NodeRefCSSTransition } from 'components/NodeRefCSSTransition/NodeRefCSSTransition';
 import { RenderConditionally } from 'components/RenderConditionally/RenderConditionally';
 import { Text } from 'components/Text/Text';
 import { Rotation } from 'containers/Rotation/Rotation';
@@ -119,7 +120,7 @@ const _SchedulePersonal: FC<SchedulePersonalProps> = observer(({ userPk, onSlotC
             {isOncall ? (
               <Badge text="On-call now" color="green" />
             ) : (
-              <Badge text="Not on-call now" color={'gray' as BadgeColor} />
+              <Badge text="Not on-call now" color={'darkgrey' as BadgeColor} />
             )}
           </Stack>
           <Stack>
@@ -154,24 +155,37 @@ const _SchedulePersonal: FC<SchedulePersonalProps> = observer(({ userPk, onSlotC
           {shifts?.length ? (
             shifts.map(({ events }, index) => {
               return (
-                <CSSTransition key={index} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-                  <Rotation
-                    scheduleView={ScheduleView.OneWeek}
-                    simplified
-                    key={index}
-                    events={events}
-                    getColor={getColor}
-                    onSlotClick={onSlotClick}
-                    handleOpenSchedule={openSchedule}
-                    showScheduleNameAsSlotTitle
-                  />
-                </CSSTransition>
+                <NodeRefCSSTransition
+                  key={index}
+                  timeout={DEFAULT_TRANSITION_TIMEOUT}
+                  classNames={{ ...animationStyles }}
+                >
+                  {(nodeRef) => (
+                    <Rotation
+                      nodeRef={nodeRef as RefObject<HTMLDivElement>}
+                      scheduleView={ScheduleView.OneWeek}
+                      simplified
+                      key={index}
+                      events={events}
+                      getColor={getColor}
+                      onSlotClick={onSlotClick}
+                      handleOpenSchedule={openSchedule}
+                      showScheduleNameAsSlotTitle
+                    />
+                  )}
+                </NodeRefCSSTransition>
               );
             })
           ) : (
-            <CSSTransition key={0} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-              <Rotation events={[]} emptyText={emptyRotationsText} />
-            </CSSTransition>
+            <NodeRefCSSTransition key={0} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
+              {(nodeRef) => (
+                <Rotation
+                  nodeRef={nodeRef as RefObject<HTMLDivElement>}
+                  events={[]}
+                  emptyText={emptyRotationsText}
+                />
+              )}
+            </NodeRefCSSTransition>
           )}
         </TransitionGroup>
       </div>

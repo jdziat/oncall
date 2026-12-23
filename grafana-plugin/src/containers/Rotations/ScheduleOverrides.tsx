@@ -7,8 +7,9 @@ import dayjs from 'dayjs';
 import { HTML_ID } from 'helpers/DOM';
 import { UserActions } from 'helpers/authorization/authorization';
 import { observer } from 'mobx-react';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { TransitionGroup } from 'react-transition-group';
 
+import { NodeRefCSSTransition } from 'components/NodeRefCSSTransition/NodeRefCSSTransition';
 import { ScheduleFiltersType } from 'components/ScheduleFilters/ScheduleFilters.types';
 import { Tag } from 'components/Tag/Tag';
 import { Text } from 'components/Text/Text';
@@ -150,57 +151,84 @@ class _ScheduleOverrides extends Component<ScheduleOverridesProps, ScheduleOverr
                   </Text>
                 </Tag>
                 {shiftSwaps.map(({ isPreview, events }, index) => (
-                  <CSSTransition key={index} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-                    <Rotation
-                      events={events}
-                      color={SHIFT_SWAP_COLOR}
-                      onSlotClick={(event) => {
-                        if (event.is_gap) {
-                          return;
-                        }
-                        onShowShiftSwapForm(event.shiftSwapId);
-                      }}
-                      transparent={isPreview}
-                      filters={filters}
-                    />
-                  </CSSTransition>
+                  <NodeRefCSSTransition
+                    key={index}
+                    timeout={DEFAULT_TRANSITION_TIMEOUT}
+                    classNames={{ ...animationStyles }}
+                  >
+                    {(nodeRef) => (
+                      <Rotation
+                        nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                        events={events}
+                        color={SHIFT_SWAP_COLOR}
+                        onSlotClick={(event) => {
+                          if (event.is_gap) {
+                            return;
+                          }
+                          onShowShiftSwapForm(event.shiftSwapId);
+                        }}
+                        transparent={isPreview}
+                        filters={filters}
+                      />
+                    )}
+                  </NodeRefCSSTransition>
                 ))}
               </TransitionGroup>
             ) : null}
             <TransitionGroup className={cx(styles.layer, { [styles.layerFirst]: !shiftSwaps || !shiftSwaps.length })}>
               {shifts && shifts.length ? (
-                <CSSTransition key={-1} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-                  <Tag className={styles.layerTitle}>
-                    <Text type="primary" size="small">
-                      Overrides
-                    </Text>
-                  </Tag>
-                </CSSTransition>
+                <NodeRefCSSTransition
+                  key={-1}
+                  timeout={DEFAULT_TRANSITION_TIMEOUT}
+                  classNames={{ ...animationStyles }}
+                >
+                  {(nodeRef) => (
+                    <Tag className={styles.layerTitle} forwardedRef={nodeRef as React.RefObject<HTMLSpanElement>}>
+                      <Text type="primary" size="small">
+                        Overrides
+                      </Text>
+                    </Tag>
+                  )}
+                </NodeRefCSSTransition>
               ) : null}
               {shifts && shifts.length ? (
                 shifts.map(({ shiftId, isPreview, events }, index) => (
-                  <CSSTransition key={index} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-                    <Rotation
-                      events={events}
-                      color={getOverrideColor(index)}
-                      onClick={(shiftStart, shiftEnd) => {
-                        this.onRotationClick(shiftId, shiftStart, shiftEnd);
-                      }}
-                      transparent={isPreview}
-                      filters={filters}
-                    />
-                  </CSSTransition>
+                  <NodeRefCSSTransition
+                    key={index}
+                    timeout={DEFAULT_TRANSITION_TIMEOUT}
+                    classNames={{ ...animationStyles }}
+                  >
+                    {(nodeRef) => (
+                      <Rotation
+                        nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                        events={events}
+                        color={getOverrideColor(index)}
+                        onClick={(shiftStart, shiftEnd) => {
+                          this.onRotationClick(shiftId, shiftStart, shiftEnd);
+                        }}
+                        transparent={isPreview}
+                        filters={filters}
+                      />
+                    )}
+                  </NodeRefCSSTransition>
                 ))
               ) : (
-                <CSSTransition key={0} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...animationStyles }}>
-                  <Rotation
-                    key={0}
-                    events={[]}
-                    onClick={(shiftStart, shiftEnd) => {
-                      this.onRotationClick('new', shiftStart, shiftEnd);
-                    }}
-                  />
-                </CSSTransition>
+                <NodeRefCSSTransition
+                  key={0}
+                  timeout={DEFAULT_TRANSITION_TIMEOUT}
+                  classNames={{ ...animationStyles }}
+                >
+                  {(nodeRef) => (
+                    <Rotation
+                      nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                      key={0}
+                      events={[]}
+                      onClick={(shiftStart, shiftEnd) => {
+                        this.onRotationClick('new', shiftStart, shiftEnd);
+                      }}
+                    />
+                  )}
+                </NodeRefCSSTransition>
               )}
             </TransitionGroup>
           </div>
