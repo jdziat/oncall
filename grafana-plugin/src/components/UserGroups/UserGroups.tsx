@@ -4,9 +4,15 @@ import { cx } from '@emotion/css';
 import { Stack, IconButton, useStyles2 } from '@grafana/ui';
 import { arrayMoveImmutable } from 'array-move';
 import { UserActions } from 'helpers/authorization/authorization';
-import { SortableContainer, SortableElement, SortableHandle } from 'react-sortable-hoc';
 import { bem } from 'styles/utils.styles';
 
+import {
+  Sortable,
+  SortableHandle,
+  SortableItem,
+  SortEndEvent,
+  useSortableItemContext,
+} from 'components/Sortable/Sortable';
 import { Text } from 'components/Text/Text';
 import { RemoteSelect } from 'containers/RemoteSelect/RemoteSelect';
 import { ApiSchemas } from 'network/oncall-api/api.types';
@@ -24,9 +30,11 @@ interface UserGroupsProps {
   disabled?: boolean;
 }
 
-const DragHandle = () => <IconButton aria-label="Drag" className={cx('icon')} name="draggabledots" />;
-
-const SortableHandleHoc = SortableHandle(DragHandle);
+const DragHandle = () => (
+  <SortableHandle>
+    {(handleProps) => <IconButton {...handleProps} aria-label="Drag" className={cx('icon')} name="draggabledots" />}
+  </SortableHandle>
+);
 
 export const UserGroups = (props: UserGroupsProps) => {
   const styles = useStyles2(getUserGroupStyles);
@@ -95,7 +103,7 @@ export const UserGroups = (props: UserGroupsProps) => {
   };
 
   const renderItem = (item: Item, index: number) => (
-    <li className={styles.user}>
+    <SortableLi className={styles.user}>
       {renderUser(item.data)}
       {!disabled && (
         <div className={styles.userButtons}>
@@ -106,11 +114,11 @@ export const UserGroups = (props: UserGroupsProps) => {
               name="trash-alt"
               onClick={getDeleteItemHandler(index)}
             />
-            <SortableHandleHoc />
+            <DragHandle />
           </Stack>
         </div>
       )}
-    </li>
+    </SortableLi>
   );
 
   return (
@@ -131,15 +139,12 @@ export const UserGroups = (props: UserGroupsProps) => {
         )}
         <SortableList
           renderItem={renderItem}
-          axis="y"
-          lockAxis="y"
-          helperClass={styles.sortable}
+          draggingClassName={styles.sortable}
           items={items}
           onSortEnd={onSortEnd}
           handleAddGroup={handleAddUserGroup}
           handleDeleteItem={handleDeleteUser}
           isMultipleGroups={isMultipleGroups}
-          useDragHandle
           allowCreate={!disabled}
         />
       </Stack>
@@ -147,11 +152,20 @@ export const UserGroups = (props: UserGroupsProps) => {
   );
 };
 
-interface SortableItemProps {
-  children: React.ReactElement;
-}
+/** Applies the drag state of the enclosing `SortableItem` to the `<li>` it wraps */
+const SortableLi = ({ className, children }: { className?: string; children: React.ReactNode }) => {
+  const sortable = useSortableItemContext();
 
-const SortableItem = SortableElement<SortableItemProps>(({ children }) => children);
+  return (
+    <li
+      ref={sortable?.setNodeRef}
+      style={sortable?.style}
+      className={cx(className, sortable?.isDragging && sortable.draggingClassName)}
+    >
+      {children}
+    </li>
+  );
+};
 
 interface SortableListProps {
   items: Item[];
@@ -160,24 +174,34 @@ interface SortableListProps {
   isMultipleGroups: boolean;
   renderItem: (item: Item, index: number) => React.ReactElement;
   allowCreate?: boolean;
+  onSortEnd: (event: SortEndEvent) => void;
+  draggingClassName?: string;
 }
 
-export const SortableList = SortableContainer<SortableListProps>(
-  ({ items, handleAddGroup, isMultipleGroups, renderItem, allowCreate }) => {
-    const listRef = useRef<HTMLUListElement>();
-    const styles = useStyles2(getUserGroupStyles);
+export const SortableList = ({
+  items,
+  handleAddGroup,
+  isMultipleGroups,
+  renderItem,
+  allowCreate,
+  onSortEnd,
+  draggingClassName,
+}: SortableListProps) => {
+  const listRef = useRef<HTMLUListElement>(null);
+  const styles = useStyles2(getUserGroupStyles);
 
-    useEffect(() => {
-      const container = listRef.current;
+  useEffect(() => {
+    const container = listRef.current;
 
-      container.scroll({
-        left: 0,
-        top: container.scrollHeight,
-        behavior: 'smooth',
-      });
-    }, [items]);
+    container.scroll({
+      left: 0,
+      top: container.scrollHeight,
+      behavior: 'smooth',
+    });
+  }, [items]);
 
-    return (
+  return (
+    <Sortable itemCount={items.length} onSortEnd={onSortEnd} draggingClassName={draggingClassName}>
       <ul className={styles.groups} ref={listRef}>
         {items.map((item, index) =>
           item.type === 'item' ? (
@@ -186,23 +210,22 @@ export const SortableList = SortableContainer<SortableListProps>(
             </SortableItem>
           ) : isMultipleGroups ? (
             <SortableItem key={item.key} index={index}>
-              <li className={styles.separator}>
+              <SortableLi className={styles.separator}>
                 <Text type="secondary">{item.data.name}</Text>
-              </li>
+              </SortableLi>
             </SortableItem>
           ) : null
         )}
         {allowCreate && isMultipleGroups && items[items.length - 1]?.type === 'item' && (
-          <SortableItem disabled key="New Group" index={items.length + 1}>
-            <li
-              onClick={handleAddGroup}
-              className={cx(styles.separator, { [bem(styles.separator, 'clickable')]: true })}
-            >
-              <Text type="primary">+ Add user group</Text>
-            </li>
-          </SortableItem>
+          <li
+            key="New Group"
+            onClick={handleAddGroup}
+            className={cx(styles.separator, { [bem(styles.separator, 'clickable')]: true })}
+          >
+            <Text type="primary">+ Add user group</Text>
+          </li>
         )}
       </ul>
-    );
-  }
-);
+    </Sortable>
+  );
+};
