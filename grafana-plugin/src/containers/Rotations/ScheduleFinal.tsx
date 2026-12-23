@@ -6,9 +6,10 @@ import { Stack, useStyles2, withTheme2 } from '@grafana/ui';
 import dayjs from 'dayjs';
 import { HTML_ID } from 'helpers/DOM';
 import { observer } from 'mobx-react';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { TransitionGroup } from 'react-transition-group';
 import { bem } from 'styles/utils.styles';
 
+import { NodeRefCSSTransition } from 'components/NodeRefCSSTransition/NodeRefCSSTransition';
 import { ScheduleFiltersType } from 'components/ScheduleFilters/ScheduleFilters.types';
 import { Text } from 'components/Text/Text';
 import { Rotation } from 'containers/Rotation/Rotation';
@@ -136,31 +137,45 @@ const _ScheduleFinal: FC<ScheduleFinalProps> = observer(
               {shifts?.length ? (
                 shifts.map(({ events }, index) => {
                   return (
-                    <CSSTransition
+                    <NodeRefCSSTransition
                       key={index}
                       timeout={DEFAULT_TRANSITION_TIMEOUT}
                       classNames={{ ...getAnimationClasses() }}
                     >
-                      <Rotation
-                        scheduleView={scheduleView}
-                        startDate={startDate}
-                        key={index}
-                        events={events}
-                        handleAddOverride={handleShowOverrideForm}
-                        handleAddShiftSwap={onShowShiftSwapForm}
-                        onShiftSwapClick={onShowShiftSwapForm}
-                        simplified={simplified}
-                        filters={filters}
-                        getColor={getColor}
-                        onSlotClick={onSlotClick}
-                      />
-                    </CSSTransition>
+                      {(nodeRef) => (
+                        <Rotation
+                          nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                          scheduleView={scheduleView}
+                          startDate={startDate}
+                          key={index}
+                          events={events}
+                          handleAddOverride={handleShowOverrideForm}
+                          handleAddShiftSwap={onShowShiftSwapForm}
+                          onShiftSwapClick={onShowShiftSwapForm}
+                          simplified={simplified}
+                          filters={filters}
+                          getColor={getColor}
+                          onSlotClick={onSlotClick}
+                        />
+                      )}
+                    </NodeRefCSSTransition>
                   );
                 })
               ) : (
-                <CSSTransition key={0} timeout={DEFAULT_TRANSITION_TIMEOUT} classNames={{ ...getAnimationClasses() }}>
-                  <Rotation scheduleView={scheduleView} startDate={calendarStartDate} events={[]} />
-                </CSSTransition>
+                <NodeRefCSSTransition
+                  key={0}
+                  timeout={DEFAULT_TRANSITION_TIMEOUT}
+                  classNames={{ ...getAnimationClasses() }}
+                >
+                  {(nodeRef) => (
+                    <Rotation
+                      nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                      scheduleView={scheduleView}
+                      startDate={calendarStartDate}
+                      events={[]}
+                    />
+                  )}
+                </NodeRefCSSTransition>
               )}
             </TransitionGroup>
           ))}

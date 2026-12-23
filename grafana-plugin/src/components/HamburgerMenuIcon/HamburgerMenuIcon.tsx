@@ -15,7 +15,7 @@ interface HamburgerMenuIconProps {
 }
 
 export const HamburgerMenuIcon: React.FC<HamburgerMenuIconProps> = (props) => {
-  const ref = useRef<HTMLDivElement>();
+  const ref = useRef<HTMLDivElement>(null);
   const styles = useStyles2(getHamburgerMenuIconStyles);
   const { openMenu, listBorder, listWidth, withBackground, className, stopPropagation = false } = props;
   return (

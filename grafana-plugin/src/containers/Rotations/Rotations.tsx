@@ -7,8 +7,9 @@ import dayjs from 'dayjs';
 import { HTML_ID } from 'helpers/DOM';
 import { UserActions } from 'helpers/authorization/authorization';
 import { observer } from 'mobx-react';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import { TransitionGroup } from 'react-transition-group';
 
+import { NodeRefCSSTransition } from 'components/NodeRefCSSTransition/NodeRefCSSTransition';
 import { ScheduleFiltersType } from 'components/ScheduleFilters/ScheduleFilters.types';
 import { Tag } from 'components/Tag/Tag';
 import { Text } from 'components/Text/Text';
@@ -172,57 +173,63 @@ class _Rotations extends Component<RotationsProps, RotationsState> {
                   />
                 )}
                 {layers.map((layer, layerIndex) => (
-                  <CSSTransition
+                  <NodeRefCSSTransition
                     key={layerIndex}
                     timeout={DEFAULT_TRANSITION_TIMEOUT}
                     classNames={{ ...getAnimationClasses() }}
                   >
-                    <div
-                      id={`layer${layer.priority}`}
-                      className={cx(styles.layer, { [styles.layerFirst]: layerIndex === 0 })}
-                    >
-                      <Tag className={styles.layerTitle}>
-                        <Text size="small" type="primary">
-                          Layer {layer.priority}
-                        </Text>
-                      </Tag>
+                    {(nodeRef) => (
                       <div
-                        className={css`
-                          position: relative;
-                        `}
+                        ref={nodeRef as React.RefObject<HTMLDivElement>}
+                        id={`layer${layer.priority}`}
+                        className={cx(styles.layer, { [styles.layerFirst]: layerIndex === 0 })}
                       >
-                        <TransitionGroup
+                        <Tag className={styles.layerTitle}>
+                          <Text size="small" type="primary">
+                            Layer {layer.priority}
+                          </Text>
+                        </Tag>
+                        <div
                           className={css`
                             position: relative;
                           `}
                         >
-                          {layer.shifts.map(({ shiftId, isPreview, events }, rotationIndex) => (
-                            <CSSTransition
-                              key={rotationIndex}
-                              timeout={DEFAULT_TRANSITION_TIMEOUT}
-                              classNames={{ ...getAnimationClasses() }}
-                            >
-                              <Rotation
-                                onClick={(shiftStart, shiftEnd) => {
-                                  this.onRotationClick(shiftId, shiftStart, shiftEnd);
-                                }}
-                                handleAddOverride={this.handleShowOverrideForm}
-                                handleAddShiftSwap={onShowShiftSwapForm}
-                                onShiftSwapClick={onShowShiftSwapForm}
-                                color={getColor(layerIndex, rotationIndex)}
-                                events={events}
-                                layerIndex={layerIndex}
-                                rotationIndex={rotationIndex}
-                                transparent={isPreview}
-                                filters={filters}
-                                onSlotClick={onSlotClick}
-                              />
-                            </CSSTransition>
-                          ))}
-                        </TransitionGroup>
+                          <TransitionGroup
+                            className={css`
+                              position: relative;
+                            `}
+                          >
+                            {layer.shifts.map(({ shiftId, isPreview, events }, rotationIndex) => (
+                              <NodeRefCSSTransition
+                                key={rotationIndex}
+                                timeout={DEFAULT_TRANSITION_TIMEOUT}
+                                classNames={{ ...getAnimationClasses() }}
+                              >
+                                {(nodeRef) => (
+                                  <Rotation
+                                    nodeRef={nodeRef as React.RefObject<HTMLDivElement>}
+                                    onClick={(shiftStart, shiftEnd) => {
+                                      this.onRotationClick(shiftId, shiftStart, shiftEnd);
+                                    }}
+                                    handleAddOverride={this.handleShowOverrideForm}
+                                    handleAddShiftSwap={onShowShiftSwapForm}
+                                    onShiftSwapClick={onShowShiftSwapForm}
+                                    color={getColor(layerIndex, rotationIndex)}
+                                    events={events}
+                                    layerIndex={layerIndex}
+                                    rotationIndex={rotationIndex}
+                                    transparent={isPreview}
+                                    filters={filters}
+                                    onSlotClick={onSlotClick}
+                                  />
+                                )}
+                              </NodeRefCSSTransition>
+                            ))}
+                          </TransitionGroup>
+                        </div>
                       </div>
-                    </div>
-                  </CSSTransition>
+                    )}
+                  </NodeRefCSSTransition>
                 ))}
               </TransitionGroup>
             ) : (

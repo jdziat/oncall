@@ -31,3 +31,7 @@ declare module 'grafana/app/core/core' {
     licensedAccessControlEnabled(): boolean;
   };
 }
+
+interface Window {
+  grafanaBootData: import('@grafana/data').BootData;
+}

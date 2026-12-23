@@ -214,6 +214,7 @@ export const OutgoingWebhookFormFields: React.FC<OutgoingWebhookFormFieldsProps>
                 </div>
                 <Button
                   icon="edit"
+                  aria-label="Edit Webhook URL"
                   variant="secondary"
                   onClick={() =>
                     onTemplateEditClick({
@@ -244,6 +245,7 @@ export const OutgoingWebhookFormFields: React.FC<OutgoingWebhookFormFieldsProps>
                 </div>
                 <Button
                   icon="edit"
+                  aria-label="Edit Webhook Headers"
                   variant="secondary"
                   onClick={() =>
                     onTemplateEditClick({
@@ -308,6 +310,7 @@ export const OutgoingWebhookFormFields: React.FC<OutgoingWebhookFormFieldsProps>
                 </div>
                 <Button
                   icon="edit"
+                  aria-label="Edit Webhook Trigger Template"
                   variant="secondary"
                   onClick={() =>
                     onTemplateEditClick({
@@ -366,6 +369,7 @@ export const OutgoingWebhookFormFields: React.FC<OutgoingWebhookFormFieldsProps>
                       </div>
                       <Button
                         icon="edit"
+                        aria-label="Edit Webhook Data"
                         variant="secondary"
                         onClick={() =>
                           onTemplateEditClick({
@@ -388,7 +392,7 @@ export const OutgoingWebhookFormFields: React.FC<OutgoingWebhookFormFieldsProps>
     return (
       <>
         {React.Children.toArray(controls.props.children).filter(
-          (child) => !preset?.controlled_fields.includes((child as React.ReactElement).props.name)
+          (child) => !preset?.controlled_fields.includes((child as React.ReactElement<any>).props.name)
         )}
       </>
     );

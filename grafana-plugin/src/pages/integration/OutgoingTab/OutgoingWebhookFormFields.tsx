@@ -108,6 +108,7 @@ export const OutgoingWebhookFormFields: FC<OutgoingWebhookFormFieldsProps> = ({ 
               </Label>
               <Button
                 icon="edit"
+                aria-label="Edit webhook URL"
                 variant="secondary"
                 onClick={() => {
                   setTemplateToEdit({
@@ -149,6 +150,7 @@ export const OutgoingWebhookFormFields: FC<OutgoingWebhookFormFieldsProps> = ({ 
               <Label className={styles.switcherLabel}>Data template</Label>
               <Button
                 icon="edit"
+                aria-label="Edit data template"
                 variant="secondary"
                 onClick={() => {
                   setTemplateToEdit({
@@ -206,6 +208,7 @@ export const OutgoingWebhookFormFields: FC<OutgoingWebhookFormFieldsProps> = ({ 
                 />
                 <Button
                   icon="edit"
+                  aria-label="Edit trigger template"
                   variant="secondary"
                   className={styles.editTriggerTemplateBtn}
                   onClick={() => {

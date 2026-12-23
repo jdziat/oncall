@@ -8,8 +8,8 @@ import { SourceCode } from './SourceCode';
 describe('SourceCode', () => {
   test("SourceCode doesn't render clipboard for [showCopyToClipboard=false]", () => {
     render(<SourceCode showCopyToClipboard={false} />);
-    const codeEl = screen.queryByRole<HTMLElement>('code');
-    expect(codeEl).toBeNull();
+    expect(screen.queryByTestId<HTMLElement>('test__copyIcon')).toBeNull();
+    expect(screen.queryByTestId<HTMLElement>('test__copyIconWithText')).toBeNull();
   });
 
   test('SourceCode renders clipboard for [showCopyToClipboard=true]', () => {

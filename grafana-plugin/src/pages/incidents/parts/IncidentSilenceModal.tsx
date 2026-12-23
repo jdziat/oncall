@@ -57,6 +57,7 @@ const IncidentSilenceModal: React.FC<IncidentSilenceModalProps> = ({
 
   return (
     <Modal
+      ariaLabel="Silence alert group"
       onDismiss={onDismiss}
       closeOnBackdropClick={false}
       isOpen={isOpen}
@@ -105,7 +106,7 @@ const IncidentSilenceModal: React.FC<IncidentSilenceModalProps> = ({
                 <Input
                   {...field}
                   value={field.value}
-                  onChange={(event: React.FormEvent<HTMLInputElement>) => {
+                  onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                     const newDuration: string = event.currentTarget.value;
                     field.onChange(newDuration);
 

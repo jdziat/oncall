@@ -179,4 +179,4 @@ const _SchedulePersonal: FC<SchedulePersonalProps> = observer(({ userPk, onSlotC
   );
 });
 
-export const SchedulePersonal = withTheme2(_SchedulePersonal);
+export const SchedulePersonal: FC<Omit<SchedulePersonalProps, 'theme'>> = withTheme2(_SchedulePersonal);

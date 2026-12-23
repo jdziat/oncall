@@ -305,7 +305,7 @@ class _SchedulePage extends React.Component<SchedulePageProps, SchedulePageState
                             >
                               <ButtonGroup>
                                 <Button>Add</Button>
-                                <Button icon="angle-down" />
+                                <Button icon="angle-down" aria-label="More add options" />
                               </ButtonGroup>
                             </Dropdown>
                           </Stack>

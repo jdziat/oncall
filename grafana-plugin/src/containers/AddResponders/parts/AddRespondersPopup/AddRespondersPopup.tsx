@@ -59,7 +59,7 @@ export const AddRespondersPopup = observer(
     >([]);
     const [search, setSearch] = useState('');
 
-    const ref = useRef();
+    const ref = useRef<HTMLDivElement>(null);
 
     useOnClickOutside(ref, () => {
       setVisible(false);

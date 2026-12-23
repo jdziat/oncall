@@ -234,6 +234,7 @@ export const ExpandedIntegrationRouteDisplay: React.FC<ExpandedIntegrationRouteD
                           variant={'secondary'}
                           icon="edit"
                           size={'md'}
+                          aria-label="Edit routing template"
                           onClick={() => handleEditRoutingTemplate(channelFilter, channelFilterId)}
                         />
                       </Stack>
@@ -321,7 +322,13 @@ export const ExpandedIntegrationRouteDisplay: React.FC<ExpandedIntegrationRouteD
                     </WithPermissionControlTooltip>
 
                     <Tooltip placement={'top'} content={'Reload list'}>
-                      <Button variant={'secondary'} icon={'sync'} size={'md'} onClick={onEscalationChainsRefresh} />
+                      <Button
+                        variant={'secondary'}
+                        icon={'sync'}
+                        size={'md'}
+                        aria-label="Reload list"
+                        onClick={onEscalationChainsRefresh}
+                      />
                     </Tooltip>
 
                     <PluginLink target="_blank" query={escalationChainRedirectObj}>
@@ -329,7 +336,12 @@ export const ExpandedIntegrationRouteDisplay: React.FC<ExpandedIntegrationRouteD
                         placement={'top'}
                         content={channelFilter.escalation_chain ? 'Edit escalation chain' : 'Add an escalation chain'}
                       >
-                        <Button variant={'secondary'} icon={'external-link-alt'} size={'md'} />
+                        <Button
+                          variant={'secondary'}
+                          icon={'external-link-alt'}
+                          size={'md'}
+                          aria-label="Open escalation chain"
+                        />
                       </Tooltip>
                     </PluginLink>
 
@@ -398,7 +410,6 @@ export const ExpandedIntegrationRouteDisplay: React.FC<ExpandedIntegrationRouteD
             title="Delete route?"
             body="Are you sure you want to delete this route?"
             confirmText="Delete"
-            icon="exclamation-triangle"
             onConfirm={onRouteDeleteConfirm}
             onDismiss={() => setState({ routeIdForDeletion: undefined })}
           />
@@ -514,7 +525,7 @@ export const RouteButtonsDisplay: React.FC<RouteButtonsDisplayProps> = ({
       {routeIndex > 0 && !channelFilter.is_default && (
         <WithPermissionControlTooltip userAction={UserActions.IntegrationsWrite}>
           <Tooltip placement="top" content={'Move Up'}>
-            <Button variant={'secondary'} onClick={onRouteMoveUp} icon={'arrow-up'} size={'sm'} />
+            <Button variant={'secondary'} onClick={onRouteMoveUp} icon={'arrow-up'} size={'sm'} aria-label="Move up" />
           </Tooltip>
         </WithPermissionControlTooltip>
       )}
@@ -522,7 +533,13 @@ export const RouteButtonsDisplay: React.FC<RouteButtonsDisplayProps> = ({
       {routeIndex < channelFilterIds.length - 2 && !channelFilter.is_default && (
         <WithPermissionControlTooltip userAction={UserActions.IntegrationsWrite}>
           <Tooltip placement="top" content={'Move Down'}>
-            <Button variant={'secondary'} onClick={onRouteMoveDown} icon={'arrow-down'} size={'sm'} />
+            <Button
+              variant={'secondary'}
+              onClick={onRouteMoveDown}
+              icon={'arrow-down'}
+              size={'sm'}
+              aria-label="Move down"
+            />
           </Tooltip>
         </WithPermissionControlTooltip>
       )}

@@ -34,6 +34,8 @@ interface RotationProps {
   showScheduleNameAsSlotTitle?: boolean;
   startDate?: dayjs.Dayjs;
   scheduleView?: ScheduleView;
+  /** Ref to the root element, required by `react-transition-group` (React 19 has no `findDOMNode`) */
+  nodeRef?: React.Ref<HTMLDivElement>;
 }
 
 export const Rotation: FC<RotationProps> = observer((props) => {
@@ -58,6 +60,7 @@ export const Rotation: FC<RotationProps> = observer((props) => {
     showScheduleNameAsSlotTitle,
     startDate: propsStartDate,
     scheduleView: propsScheduleView,
+    nodeRef,
   } = props;
 
   const scheduleView = propsScheduleView || storeScheduleView;
@@ -147,7 +150,7 @@ export const Rotation: FC<RotationProps> = observer((props) => {
   }, [events, startDate, selectedTimezoneOffset]);
 
   return (
-    <div className={styles.root} onClick={onClick && handleRotationClick}>
+    <div ref={nodeRef} className={styles.root} onClick={onClick && handleRotationClick}>
       <div className={styles.timeline}>
         {events ? (
           events.length ? (
