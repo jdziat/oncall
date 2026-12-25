@@ -192,7 +192,8 @@ jobs:
         run: |
           curl -fsSL -o /tmp/helm-unittest.tgz \
             https://github.com/helm-unittest/helm-unittest/releases/download/v0.3.3/helm-unittest-linux-amd64-0.3.3.tgz
-          helm plugin install /tmp/helm-unittest.tgz
+          mkdir -p /tmp/helm-unittest && tar -xzf /tmp/helm-unittest.tgz -C /tmp/helm-unittest
+          helm plugin install /tmp/helm-unittest/untt
       - name: Run tests
         run: helm unittest ./helm/oncall
 
