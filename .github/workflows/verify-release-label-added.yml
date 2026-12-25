@@ -29,12 +29,15 @@ jobs:
     steps:
       - name: Check release label
         run: |
+          # Copy the event payload to a real file first. Bind-mounting the runner's path can make the
+          # checker treat it as a directory and exit 1 even after the label check passes.
+          cp "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/event.json"
           docker run --rm \
             -e "INPUT_PREFIX_MODE=true" \
             -e "INPUT_ONE_OF=release:" \
             -e "INPUT_REPO_TOKEN=${{ secrets.GITHUB_TOKEN }}" \
             -e "GITHUB_EVENT_NAME=${{ github.event_name }}" \
             -e "GITHUB_REPOSITORY=${{ github.repository }}" \
-            -v "$GITHUB_EVENT_PATH:/github/workflow/event.json:ro" \
+            -v "$RUNNER_TEMP/event.json:/github/workflow/event.json:ro" \
             -e "GITHUB_EVENT_PATH=/github/workflow/event.json" \
             agilepathway/pull-request-label-checker:latest
