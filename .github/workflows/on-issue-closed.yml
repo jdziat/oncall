@@ -7,6 +7,7 @@ on:
 
 jobs:
   remove-needs-triage-label:
+    if: github.repository == 'grafana/oncall'
     name: Remove "needs triage" label
     runs-on: ubuntu-latest
     steps:

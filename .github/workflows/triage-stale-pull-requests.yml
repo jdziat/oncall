@@ -6,6 +6,7 @@ on:
 
 jobs:
   stale-pull-requests:
+    if: github.repository == 'grafana/oncall'
     name: Triage stale pull requests
     runs-on: ubuntu-latest
     steps:

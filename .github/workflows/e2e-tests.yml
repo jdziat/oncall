@@ -15,7 +15,7 @@ jobs:
     # default "ubuntu-latest" runners only provide 2 CPU cores + 7GB of RAM. this seems to lead to HTTP 504s from
     # the oncall backend, and hence, flaky tests. Let's use CI runners w/ more resources to avoid this (plus
     # this will allow us to run more backend containers and parralelize the tests)
-    runs-on: ubuntu-latest-16-cores
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     name: "Grafana: ${{ inputs.grafana_version }}"
     environment:
       name: github-pages
@@ -108,24 +108,24 @@ jobs:
         run: tilt ci
 
       - name: Setup Pages
-        if: failure()
+        if: failure() && github.repository == 'grafana/oncall'
         uses: actions/configure-pages@v2
 
       - name: Upload artifact
-        if: failure()
+        if: failure() && github.repository == 'grafana/oncall'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./grafana-plugin/playwright-report/
 
       - name: Deploy to GitHub Pages
-        if: failure()
+        if: failure() && github.repository == 'grafana/oncall'
         id: deployment
         uses: actions/deploy-pages@v3
         with:
           preview: true
 
       - name: Linked Github Page
-        if: failure()
+        if: failure() && github.repository == 'grafana/oncall'
         run: |
           echo "Test report has been deployed to [GitHub Pages](https://grafana.github.io/oncall/) :rocket:" \
           >> $GITHUB_STEP_SUMMARY
