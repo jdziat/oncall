@@ -28,13 +28,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check release label
+        # Check the PR labels directly. The previous checker image exits 1 on hosted runners even when its own
+        # output says the label check passed, and its source repository is no longer published.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          docker run --rm \
-            -e "INPUT_PREFIX_MODE=true" \
-            -e "INPUT_ONE_OF=release:" \
-            -e "INPUT_REPO_TOKEN=${{ secrets.GITHUB_TOKEN }}" \
-            -e "GITHUB_EVENT_NAME=${{ github.event_name }}" \
-            -e "GITHUB_REPOSITORY=${{ github.repository }}" \
-            -v "$GITHUB_EVENT_PATH:/github/workflow/event.json:ro" \
-            -e "GITHUB_EVENT_PATH=/github/workflow/event.json" \
-            agilepathway/pull-request-label-checker:latest
+          labels=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json labels --jq '.labels[].name')
+          if echo "$labels" | grep -q '^release:'; then
+            echo "Found release label:"
+            echo "$labels" | grep '^release:'
+          else
+            echo "Add one release label (prefix 'release:') to this PR. See .github/release.yml."
+            exit 1
+          fi

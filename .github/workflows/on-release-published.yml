@@ -7,10 +7,12 @@ on:
 
 jobs:
   linting-and-tests:
+    if: github.repository == 'grafana/oncall'
     name: Linting and tests
     uses: ./.github/workflows/linting-and-tests.yml
 
   build-sign-and-publish-plugin-to-gcom:
+    if: github.repository == 'grafana/oncall'
     name: Build, sign, and publish frontend plugin to grafana.com
     needs:
       - linting-and-tests

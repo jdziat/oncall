@@ -9,7 +9,9 @@ if [ -z "$pod" ]; then
 fi
 
 # Exec into the pod
-kubectl exec -it "$pod" -- /bin/bash <<'EOF'
+# -i only, no -t: CI has no TTY, and "-it" fails there
+# POSIX sh: Grafana 13.4 images have no bash
+kubectl exec -i "$pod" -- /bin/sh <<'EOF'
 
 # Find and kill the process containing "gpx_grafana" (plugin backend process)
 process_id=$(ps aux | grep gpx_grafana | grep -v grep | awk '{print $1}')

@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   build-engine-docker-image-and-publish-to-dockerhub:
+    if: github.repository == 'grafana/oncall'
     name: Build engine Docker image and publish to Dockerhub
     uses: ./.github/workflows/build-engine-docker-image-and-publish-to-dockerhub.yml
     with:

@@ -12,6 +12,7 @@ permissions:
 
 jobs:
  snyk-scan-ci:
+  if: github.repository == 'grafana/oncall'
   uses: 'grafana/security-github-actions/.github/workflows/snyk_monitor.yml@main'
   secrets:
    SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
