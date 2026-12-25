@@ -187,8 +187,11 @@ jobs:
         with:
           version: v3.8.0
       - name: Install helm unittest plugin
-        # Install the pinned release archive directly. The git install hook fails to find a Linux asset on hosted runners.
-        run: helm plugin install https://github.com/helm-unittest/helm-unittest/releases/download/v0.3.3/helm-unittest-linux-amd64-0.3.3.tgz
+        # Install the pinned release archive directly. The git install hook
+        # cannot find a Linux asset on hosted runners.
+        run: >
+          helm plugin install
+          https://github.com/helm-unittest/helm-unittest/releases/download/v0.3.3/helm-unittest-linux-amd64-0.3.3.tgz
       - name: Run tests
         run: helm unittest ./helm/oncall
 
