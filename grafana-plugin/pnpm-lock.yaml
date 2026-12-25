@@ -190,7 +190,7 @@ importers:
         specifier: ^0.2.26
         version: 0.2.36(@swc/core@1.7.22(@swc/helpers@0.5.12))
       '@testing-library/dom':
-        specifier: latest
+        specifier: ^10.4.1
         version: 10.4.1
       '@testing-library/jest-dom':
         specifier: ^6.4.2
@@ -231,9 +231,6 @@ importers:
       '@types/react-responsive':
         specifier: ^8.0.5
         version: 8.0.8
-      '@types/react-test-renderer':
-        specifier: ^18.0.5
-        version: 18.3.0
       '@types/react-transition-group':
         specifier: ^4.4.5
         version: 4.4.11
@@ -327,9 +324,6 @@ importers:
       prettier:
         specifier: ^2.8.7
         version: 2.8.8
-      react-test-renderer:
-        specifier: ^19.3.1
-        version: 19.3.1(react@19.3.1)
       replace-in-file-webpack-plugin:
         specifier: ^1.0.6
         version: 1.0.6
@@ -1950,9 +1944,6 @@ packages:
 
   '@types/react-table@7.7.20':
     resolution: {integrity: sha512-ahMp4pmjVlnExxNwxyaDrFgmKxSbPwU23sGQw2gJK4EhCvnvmib2s/O/+y1dfV57dXOwpr2plfyBol+vEHbi2w==}
-
-  '@types/react-test-renderer@18.3.0':
-    resolution: {integrity: sha512-HW4MuEYxfDbOHQsVlY/XtOvNHftCVEPhJF2pQXXwcUiUF+Oyb0usgp48HSgpK5rt8m9KZb22yqOeZm+rrVG8gw==}
 
   '@types/react-transition-group@4.4.11':
     resolution: {integrity: sha512-RM05tAniPZ5DZPzzNFP+DmrcOdD0efDUxMy3145oljWSl3x9ZV5vhme98gTxFrj2lhXvmGNnUiuDyJgY9IKkNA==}
@@ -5725,11 +5716,6 @@ packages:
     peerDependencies:
       react: ^16.8.3 || ^17.0.0-0 || ^18.0.0
 
-  react-test-renderer@19.3.1:
-    resolution: {integrity: sha512-YcNewwmnZMd0wTb2nkb4hQ58NmX/u1hW2OJsNpen8CnV+jNkmEjYd1R6wJrOMSgb8bIF5HAJv4iL+S3PwNptOA==}
-    peerDependencies:
-      react: ^19.3.1
-
   react-transition-group@4.4.5:
     resolution: {integrity: sha512-pZcd1MCJoiKiBR2NRxeCRg13uCXbydPnmB4EOeRrY7480qNWO8IIgQG6zlDkm6uRMsURXPuKq0GWtiM59a5Q6g==}
     peerDependencies:
@@ -9245,10 +9231,6 @@ snapshots:
       '@types/react': 19.3.4
 
   '@types/react-table@7.7.20':
-    dependencies:
-      '@types/react': 19.3.4
-
-  '@types/react-test-renderer@18.3.0':
     dependencies:
       '@types/react': 19.3.4
 
@@ -13563,12 +13545,6 @@ snapshots:
   react-table@7.8.0(react@19.3.1):
     dependencies:
       react: 19.3.1
-
-  react-test-renderer@19.3.1(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-      react-is: 19.3.1
-      scheduler: 0.28.0
 
   react-transition-group@4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
