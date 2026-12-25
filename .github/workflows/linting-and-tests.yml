@@ -187,13 +187,13 @@ jobs:
         with:
           version: v3.8.0
       - name: Install helm unittest plugin
-        # Download the pinned release archive, then install it from the local file. helm plugin install
-        # cannot fetch a release-asset URL directly on hosted runners.
+        # The release archive ships the plugin binary, but its install hook needs a script the archive
+        # does not include, so helm plugin install fails. Put the archive where helm loads plugins.
         run: |
           curl -fsSL -o /tmp/helm-unittest.tgz \
             https://github.com/helm-unittest/helm-unittest/releases/download/v0.3.3/helm-unittest-linux-amd64-0.3.3.tgz
-          mkdir -p /tmp/helm-unittest && tar -xzf /tmp/helm-unittest.tgz -C /tmp/helm-unittest
-          helm plugin install /tmp/helm-unittest
+          mkdir -p "$(helm env HELM_PLUGINS)/helm-unittest"
+          tar -xzf /tmp/helm-unittest.tgz -C "$(helm env HELM_PLUGINS)/helm-unittest"
       - name: Run tests
         run: helm unittest ./helm/oncall
 
