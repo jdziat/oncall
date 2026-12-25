@@ -85,7 +85,7 @@ jobs:
         working-directory: grafana-plugin
         env:
           # The default azureedge host is slow from hosted runners and times out mid-download
-          PLAYWRIGHT_DOWNLOAD_HOST: https://playwright.download.prss.microsoft.com
+          PLAYWRIGHT_DOWNLOAD_HOST: https://playwright.download.prss.microsoft.com/dbazure/download/playwright
         run: pnpm playwright install
 
       - name: Install Go
