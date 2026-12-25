@@ -83,6 +83,9 @@ jobs:
       - name: Install Playwright deps
         shell: bash
         working-directory: grafana-plugin
+        env:
+          # The default azureedge host is slow from hosted runners and times out mid-download
+          PLAYWRIGHT_DOWNLOAD_HOST: https://playwright.download.prss.microsoft.com
         run: pnpm playwright install
 
       - name: Install Go
