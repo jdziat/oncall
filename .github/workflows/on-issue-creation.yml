@@ -7,10 +7,9 @@ on:
 
 jobs:
   add-latest-version-comment-to-feature-request-issues:
-    if: github.repository == 'grafana/oncall'
     name: Add latest version comment to feature request issues
     runs-on: ubuntu-latest
-    if: contains(github.event.issue.labels.*.name, 'feature request')
+    if: github.repository == 'grafana/oncall' && contains(github.event.issue.labels.*.name, 'feature request')
     permissions:
       issues: write
     steps:
